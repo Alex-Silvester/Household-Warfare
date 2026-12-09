@@ -22,8 +22,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float rayLength = 0.5f;
     private bool jumping = false;
 
-    [Header("Bouncing from walls")]
-    [SerializeField] int bounceSpeed = 10;
+    [Header("Shooting")]
+    [SerializeField] int force = 10;
+    [SerializeField] float hitRadius = 0.1f;
+    [SerializeField] LayerMask shootingMask;
+    [SerializeField] Transform rayOrigin;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -78,8 +81,21 @@ public class PlayerController : MonoBehaviour
         jumping = !jumping;
     }
 
+    public void OnShoot()
+    {
+        RaycastHit hitInfo;
+        Physics.Raycast(rayOrigin.position, camera.transform.forward, out hitInfo, Mathf.Infinity, shootingMask);
+
+        if (hitInfo.rigidbody != null)
+        {
+            Debug.Log($"Shooting: {hitInfo.rigidbody.gameObject.name}");
+            hitInfo.rigidbody.AddExplosionForce(force, hitInfo.point, hitRadius);
+        }
+    }
+
     public void OnDrawGizmos()
     {
         Debug.DrawRay(transform.position, Vector3.down * rayLength, Color.blue, -1, true);
+        Debug.DrawRay(rayOrigin.position, camera.transform.forward * 100.0f, Color.blue, -1, true);
     }
 }

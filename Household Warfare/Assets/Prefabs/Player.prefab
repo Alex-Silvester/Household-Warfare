@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1593396465427873485}
   - component: {fileID: 6430926500828381382}
   - component: {fileID: 857196802036731604}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -31,7 +31,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8255015603638941691}
   m_Father: {fileID: 1175329810025696770}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1593396465427873485
@@ -152,7 +153,7 @@ GameObject:
   - component: {fileID: 1858148772386672198}
   - component: {fileID: 2608147785241033582}
   - component: {fileID: 5177920696643715187}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -271,7 +272,7 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -297,10 +298,15 @@ MonoBehaviour:
   rigidbody: {fileID: 1858148772386672198}
   speed: 5
   camera: {fileID: 2491929365781404601}
-  lookSpeed: 380
+  lookSpeed: 300
   jumpForce: 500
   rayLength: 1.1
-  bounceSpeed: 10
+  force: 500
+  hitRadius: 0.5
+  shootingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  rayOrigin: {fileID: 8255015603638941691}
 --- !u!114 &5177920696643715187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,3 +337,34 @@ MonoBehaviour:
   m_DefaultActionMap: Keyboard
   m_SplitScreenIndex: 0
   m_Camera: {fileID: 1593396465427873485}
+--- !u!1 &8168853586167639032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8255015603638941691}
+  m_Layer: 3
+  m_Name: Ray Origin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8255015603638941691
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8168853586167639032}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3952319317464838090}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
