@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,9 +13,17 @@ public class PlayerController : MonoBehaviour
 
     [Header("Looking")]
     [SerializeField] GameObject camera;
-    [SerializeField] int lookSpeed;
+    [SerializeField] int lookSpeed = 200;
     private Vector2 lookDirection = Vector2.zero;
     private bool looking = false;
+
+    [Header("Jumping")]
+    [SerializeField] int jumpForce = 10;
+    [SerializeField] float rayLength = 0.5f;
+    private bool jumping = false;
+
+    [Header("Bouncing from walls")]
+    [SerializeField] int bounceSpeed = 10;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,16 +37,20 @@ public class PlayerController : MonoBehaviour
         if(moving)
             move();
         else
-            rigidbody.linearVelocity = Vector3.zero;
+            rigidbody.linearVelocity = new Vector3(0.0f,rigidbody.linearVelocity.y,0.0f);
 
-        if(looking)
+        if (looking)
             look();
+
+        if (jumping && Physics.Raycast(transform.position, Vector3.down, rayLength))
+            rigidbody.AddForce(0, jumpForce, 0, ForceMode.Force);
+
     }
 
     private void move()
     {
         Vector3 vel = transform.right * direction.x + transform.forward * direction.z;
-        rigidbody.linearVelocity = vel * speed;
+        rigidbody.linearVelocity = new Vector3(vel.x * speed, rigidbody.linearVelocity.y, vel.z * speed);
     }
     private void look()
     {
@@ -45,6 +58,7 @@ public class PlayerController : MonoBehaviour
         gameObject.transform.Rotate(Vector3.up, pos.x);
         camera.transform.Rotate(Vector3.right, -pos.y);
     }
+
 
     public void OnMove(InputValue input)
     {
@@ -57,5 +71,15 @@ public class PlayerController : MonoBehaviour
     {
         lookDirection = input.Get<Vector2>().normalized;
         looking = lookDirection.magnitude > 0.0f;
+    }
+
+    public void OnJump()
+    {
+        jumping = !jumping;
+    }
+
+    public void OnDrawGizmos()
+    {
+        Debug.DrawRay(transform.position, Vector3.down * rayLength, Color.blue, -1, true);
     }
 }
