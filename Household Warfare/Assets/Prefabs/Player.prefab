@@ -239,7 +239,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4218171128376550190}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 63c57e280fb22f543b2736e460601a16, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -263,7 +263,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4218171128376550190}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -280,7 +280,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &2608147785241033582
 MonoBehaviour:
@@ -295,9 +295,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rigidbody: {fileID: 1858148772386672198}
-  speed: 21
+  speed: 5
   camera: {fileID: 2491929365781404601}
-  lookSpeed: 200
+  lookSpeed: 380
+  jumpForce: 500
+  rayLength: 1.1
+  bounceSpeed: 10
 --- !u!114 &5177920696643715187
 MonoBehaviour:
   m_ObjectHideFlags: 0
