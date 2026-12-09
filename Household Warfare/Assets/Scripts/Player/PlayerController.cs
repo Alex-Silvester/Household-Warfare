@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float hitRadius = 0.1f;
     [SerializeField] LayerMask shootingMask;
     [SerializeField] Transform rayOrigin;
+    [SerializeField] AnimationPlayer gunAnimator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -76,13 +77,6 @@ public class PlayerController : MonoBehaviour
         looking = lookDirection.magnitude > 0.0f;
     }
 
-    private Vector2 getIntDirection(Vector2 input)
-    {
-        return new Vector2(
-            input.x == 0.0f ? 0.0f : Mathf.Sign(input.x),
-            input.y == 0.0f ? 0.0f : Mathf.Sign(input.y));
-    }
-
     public void OnJump()
     {
         jumping = !jumping;
@@ -98,6 +92,8 @@ public class PlayerController : MonoBehaviour
             Debug.Log($"Shooting: {hitInfo.rigidbody.gameObject.name}");
             hitInfo.rigidbody.AddExplosionForce(force, hitInfo.point, hitRadius);
         }
+
+        gunAnimator.play();
     }
 
     public void OnDrawGizmos()
