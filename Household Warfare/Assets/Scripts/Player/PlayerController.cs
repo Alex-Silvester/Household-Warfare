@@ -72,8 +72,15 @@ public class PlayerController : MonoBehaviour
 
     public void OnLook(InputValue input)
     {
-        lookDirection = input.Get<Vector2>().normalized;
+        lookDirection = input.Get<Vector2>();
         looking = lookDirection.magnitude > 0.0f;
+    }
+
+    private Vector2 getIntDirection(Vector2 input)
+    {
+        return new Vector2(
+            input.x == 0.0f ? 0.0f : Mathf.Sign(input.x),
+            input.y == 0.0f ? 0.0f : Mathf.Sign(input.y));
     }
 
     public void OnJump()
